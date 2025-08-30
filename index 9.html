@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>القيمة المنزلية ضمن الألوف — صف ثالث</title>
+<style>
+:root{
+  --primary:#6c5ce7;
+  --accent:#f9ca24;
+  --mint:#00d1b2;
+  --bg:#faf7ff;
+  --card:#ffffff;
+  --text:#1f2937;
+  --muted:#6b7280;
+  --danger:#ef4444;
+  --ok:#10b981;
+  --shadow:0 14px 34px rgba(0,0,0,.08);
+  --radius:20px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Noto Naskh Arabic","Tajawal","Segoe UI",Arial,sans-serif;background:
+  radial-gradient(1200px 500px at 110% -10%, #e9e0ff 10%, transparent 60%),
+  radial-gradient(900px 400px at -10% 110%, #d1fff2 10%, transparent 60%),
+  var(--bg);
+  color:var(--text)}
+.container{max-width:1050px;margin:auto;padding:24px}
+header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.75);backdrop-filter:blur(10px);border-bottom:1px solid #eee}
+.brand{display:flex;gap:12px;align-items:center;padding:14px 0}
+.brand .logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--primary),#8b5cf6);display:grid;place-items:center;box-shadow:var(--shadow);color:#fff;font-weight:900}
+.brand h1{font-size:22px;margin:0}
+.badge{display:inline-block;background:linear-gradient(135deg,var(--primary),#8b5cf6);color:#fff;padding:6px 12px;border-radius:999px;font-size:13px}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+.grid{display:grid;gap:16px}
+.grid-2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.grid-3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.btn{border:0;border-radius:16px;padding:12px 18px;cursor:pointer;font-weight:700}
+.btn-primary{background:linear-gradient(135deg,var(--primary),#8b5cf6);color:#fff}
+.btn-ghost{background:#f3f4f6}
+.btn-accent{background:linear-gradient(135deg,var(--accent),#ffe08a)}
+.btn-ok{background:linear-gradient(135deg,#34d399,#10b981);color:#fff}
+.center{text-align:center}
+.small{font-size:14px;color:var(--muted)}
+.kbd{font:inherit;background:#f3f4f6;border-radius:8px;padding:2px 8px}
+hr{border:0;border-top:1px dashed #e5e7eb;margin:18px 0}
+.hide{display:none}
+footer{margin:40px 0;color:var(--muted);text-align:center}
+
+/* جدول القيمة المنزلية */
+.table{width:100%;border-collapse:separate;border-spacing:0 8px}
+.table th,.table td{padding:12px 10px;text-align:center}
+.table thead th{background:#f5f3ff;color:#4c1d95}
+.table tbody td{background:#f9fafb}
+.table .tag{display:inline-block;padding:6px 10px;border-radius:999px;background:#eef2ff;color:#3730a3}
+
+/* رقُم كتل (مكعبات) للتجسيد البصري */
+.blocks{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
+.block{--size:18px;display:grid;grid-template-columns:repeat(10,var(--size));grid-template-rows:repeat(10,var(--size));gap:2px;background:#fff;border-radius:14px;padding:10px;border:1px solid #eee}
+.block .sq{width:var(--size);height:var(--size);background:linear-gradient(180deg,#c7d2fe,#a5b4fc);border-radius:4px}
+.block.hundreds{grid-template-columns:repeat(10,var(--size));grid-template-rows:repeat(10,var(--size))}
+.block.tens{grid-template-columns:repeat(10,var(--size));grid-template-rows:var(--size)}
+.block.ones{display:grid;grid-template-columns:var(--size);grid-template-rows:var(--size)}
+
+/* الاختبار */
+.q{background:#f9fafb;border-radius:16px;padding:14px;border:1px solid #eee}
+.choice{display:block;background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:10px 12px;margin:8px 0;cursor:pointer}
+.choice.correct{border-color:#10b981;box-shadow:0 0 0 3px rgba(16,185,129,.18)}
+.choice.wrong{border-color:#ef4444;box-shadow:0 0 0 3px rgba(239,68,68,.18)}
+.progress{height:10px;background:#f3f4f6;border-radius:999px;overflow:hidden}
+.progress>span{display:block;height:100%;background:linear-gradient(90deg,#8b5cf6,#06b6d4);width:0}
+
+/* الشهادة */
+#cert{background:linear-gradient(135deg,#fff,#fdf8e1);border:2px dashed #f59e0b}
+#cert h2{margin-top:0;color:#b45309}
+.ribbon{position:absolute;top:-14px;left:18px;background:linear-gradient(135deg,#f97316,#f59e0b);color:#fff;padding:6px 12px;border-radius:10px;transform:rotate(-2deg);box-shadow:var(--shadow)}
+.print{position:absolute;top:12px;inset-inline-end:14px}
+
+/* كونفيتي */
+#confetti{position:fixed;inset:0;pointer-events:none}
+
+.mark{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#f3f4f6;color:#111;font-weight:800}
+
+/* شعار علوي بدون حاوية */
+.hero-logo{display:block;margin:10px auto 0;max-width:min(520px,92vw);height:auto}
+</style>
+</head>
+<body>
+<header>
+  <img src="https://a.top4top.io/p_3516g9gcp1.jpg" alt="شعار ملتقى معلمي ومعلمات الرياضيات" class="hero-logo">
+  <div class="container brand">
+    <div class="logo">٣-١</div>
+    <div>
+      <h1>القيمة المنزلية ضمن الألوف</h1>
+      <div class="small">رحلة تعليمية ممتعة للصف الثالث الابتدائي ✨</div>
+    </div>
+    <div style="margin-inline-start:auto" class="small"><span class="badge">الوحدة ٣ — الألوف</span></div>
+  </div>
+</header>
+
+<canvas id="confetti"></canvas>
+
+<main class="container">
+  <section id="home" class="card center">
+    <h2>مرحبًا يا أبطال الرياضيات! 👋</h2>
+    <p>في هذه الرحلة سنتعرف على <b>القيمة المنزلية للأرقام ضمن الألوف</b>، ونكتب الأعداد بعدة صيغ، ثم نخوض <b>اختبارًا بسيطًا</b> ونحصل على <b>شهادة إنجاز</b> 🎓 عند إتقان ٨٠٪ فأكثر.</p>
+    <button class="btn btn-primary" onclick="show('lesson')">ابدأ الرحلة</button>
+  </section>
+
+  <section id="lesson" class="card hide">
+    <div class="grid grid-2">
+      <div>
+        <h3>ما المقصود بالقيمة المنزلية؟</h3>
+        <p>لكل رقم في العدد <b>منزلة</b> (آحاد، عشرات، مئات، آلاف). قيمة الرقم تتغيّر حسب منزِلته. مثلًا: في العدد <b>١٨١٣</b>، قيمة الرقم <b>٨</b> هي <b>٨٠٠</b> لأنه في منزلة المئات.</p>
+        <div class="grid grid-3">
+          <div class="q"><div class="mark">آ</div> الآحاد: يمثلها <b>مكعب واحد</b>.</div>
+          <div class="q"><div class="mark">ع</div> العشرات: <b>شريط</b> يحوي ١٠ مكعبات.</div>
+          <div class="q"><div class="mark">م</div> المئات: <b>لوح</b> يحوي ١٠×١٠ مكعبات.</div>
+        </div>
+        <hr/>
+        <h4>مثال من الكتاب</h4>
+        <p>العدد <b>١٨١٣</b> يكتب بالصيغة التحليلية: <span class="kbd">١٠٠٠ + ٨٠٠ + ١٠ + ٣</span>، وبالقياسية: <span class="kbd">١٨١٣</span>.</p>
+      </div>
+      <div>
+        <h3>جرّب بنفسك 🔎</h3>
+        <label>اكتب عددًا بين ١٠٠٠ و ٩٩٩٩:</label>
+        <input id="numInput" type="number" min="1000" max="9999" value="1813" style="width:100%;padding:12px;border-radius:12px;border:1px solid #ddd" oninput="updatePV()"/>
+        <div id="pvOut" class="grid" style="margin-top:12px"></div>
+        <table class="table" style="margin-top:14px">
+          <thead><tr><th>الآحاد</th><th>العشرات</th><th>المئات</th><th>الألوف</th></tr></thead>
+          <tbody id="pvTable"></tbody>
+        </table>
+        <div id="forms" class="grid" style="margin-top:10px"></div>
+      </div>
+    </div>
+
+    <hr/>
+    <div class="grid grid-2">
+      <div class="card" style="background:#f8fafc">
+        <h3>تدرب سريعًا (صح/خطأ)</h3>
+        <p>في العدد <b>٣٢١٠</b> قيمة الرقم <b>٢</b> هي <b>٢٠٠</b>.</p>
+        <button class="btn btn-ok" onclick="msg('أحسنت! العبارة صحيحة ✅')">صحيح</button>
+        <button class="btn btn-ghost" onclick="msg('خطأ ❌: القيمة المنزلية للرقم ٢ في \n٣٢١٠ هي ٢٠٠ وليست ٢٠ أو ٢٠٠٠.')">خطأ</button>
+      </div>
+      <div class="card" style="background:#fff7ed">
+        <h3>اختر الإجابة الصحيحة</h3>
+        <p>أيُّ الصيغ التحليلية تُمثِّل العدد <b>١٢٠٤</b>؟</p>
+        <div class="grid">
+          <button class="btn btn-ghost" onclick="msg('صحيح ✅')">١٠٠٠ + ٢٠٠ + ٤</button>
+          <button class="btn btn-ghost" onclick="msg('جرّب ثانيةً ❌')">١٠٠٠ + ٢٠ + ٤٠</button>
+          <button class="btn btn-ghost" onclick="msg('جرّب ثانيةً ❌')">١٠٠ + ٢٠ + ٤</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="center" style="margin-top:12px">
+      <button class="btn btn-primary" onclick="show('quiz');scrollTo(0,0)">انتهيت من الدرس — اذهب للاختبار</button>
+    </div>
+  </section>
+
+  <section id="quiz" class="card hide">
+    <div class="grid">
+      <div>
+        <h3>اختبار قصير</h3>
+        <div class="small">١٠ أسئلة عشوائية. يلزمك ٨ إجابات صحيحة لفتح الشهادة 🎓</div>
+      </div>
+      <div>
+        <div class="progress"><span id="bar"></span></div>
+        <div class="small" style="margin-top:6px">النتيجة: <b id="score">0</b> / <span id="total">0</span></div>
+      </div>
+    </div>
+    <div id="quizBox" style="margin-top:10px"></div>
+    <div class="center" style="margin-top:12px">
+      <button class="btn btn-ghost" onclick="restartQuiz()">إعادة الاختبار</button>
+      <button id="certBtn" class="btn btn-ok" disabled onclick="openCert()">عرض الشهادة</button>
+    </div>
+  </section>
+
+  <section id="certificate" class="card hide" style="position:relative">
+    <div class="ribbon">🎓 شهادة إنجاز</div>
+    <button class="btn print" onclick="window.print()">طباعة / حفظ PDF</button>
+    <div class="grid grid-2">
+      <div>
+        <h2>مبارك يا بطل/بطلة! 🎉</h2>
+        <p>لقد أنهيتَ رحلة <b>القيمة المنزلية ضمن الألوف</b> بتحقيق إتقان <span id="finalPct">—</span>٪.</p>
+        <label>اكتب اسمك على الشهادة:</label>
+        <input id="studentName" placeholder="اكتب الاسم هنا" style="width:100%;padding:12px;border-radius:12px;border:1px solid #ddd" oninput="renderCert()"/>
+        <p class="small">تلميح: بعد كتابة الاسم، استخدم زر <b>طباعة</b> لحفظ الشهادة كـ PDF.</p>
+        <button class="btn btn-primary" style="margin-top:8px" onclick="window.print()">🖨️ طباعة الشهادة (PDF)</button>
+        <button class="btn btn-accent" style="margin-top:8px" onclick="confettiBoom()">احتفال بالإنجاز ✨</button>
+      </div>
+      <div id="cert" class="card" style="position:relative">
+        <div style="text-align:center">
+          <h2>شهادة إنجاز</h2>
+          <p>تُمنَح للطالبة/الطالب</p>
+          <h1 id="cName" style="margin:0;color:#111">—</h1>
+          <p>وذلك لإتقان مهارة <b>القيمة المنزلية ضمن الألوف</b> في الرياضيات (الصف الثالث) بنجاح.</p>
+          <p>النتيجة: <b id="cPct">—</b>٪</p>
+          <p>التاريخ: <span id="cDate"></span></p>
+          <div style="margin-top:18px;display:flex;justify-content:space-between;align-items:center">
+            <div>قائدة المدرسة: __________________</div>
+            <div>معلمة الرياضيات: __________________</div>
+          </div>
+          <div style="margin-top:10px;color:var(--muted)">تصميم وبرمجة: أ/ فاطمة هزازي</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>© 1447 هـ — جميع الحقوق محفوظة لملتقى معلمي ومعلمات الرياضيات • تصميم وبرمجة: <b>أ/ فاطمة هزازي</b></footer>
+</main>
+
+<script>
+const arabicDigits = n => String(n).replace(/[0-9]/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+function show(id){
+  for(const s of document.querySelectorAll('main section')) s.classList.add('hide');
+  document.getElementById(id).classList.remove('hide');
+  if(id==='lesson') updatePV();
+  if(id==='quiz'){ restartQuiz(); }
+}
+function msg(t){ alert(t); }
+function updatePV(){
+  let v = parseInt(document.getElementById('numInput').value||0);
+  v = Math.max(1000, Math.min(9999, v));
+  const d = {ones: v%10,tens: Math.floor(v/10)%10,hundreds: Math.floor(v/100)%10,thousands: Math.floor(v/1000)%10};
+  const pvTable = document.getElementById('pvTable');
+  pvTable.innerHTML = `<tr>
+    <td><span class="tag">${arabicDigits(d.ones)}</span></td>
+    <td><span class="tag">${arabicDigits(d.tens)}</span></td>
+    <td><span class="tag">${arabicDigits(d.hundreds)}</span></td>
+    <td><span class="tag">${arabicDigits(d.thousands)}</span></td>
+  </tr>`;
+  const expanded = [d.thousands*1000, d.hundreds*100, d.tens*10, d.ones].filter(x=>x!==0).map(arabicDigits).join(' + ');
+  document.getElementById('forms').innerHTML = `
+    <div class="q">الصيغة القياسية: <span class="kbd">${arabicDigits(v)}</span></div>
+    <div class="q">الصيغة التحليلية: <span class="kbd">${expanded||'٠'}</span></div>`;
+  document.getElementById('pvOut').innerHTML = `
+    <div class="q">القيمة المنزلية للآحاد: <b>${arabicDigits(d.ones)}</b></div>
+    <div class="q">القيمة المنزلية للعشرات: <b>${arabicDigits(d.tens*10)}</b></div>
+    <div class="q">القيمة المنزلية للمئات: <b>${arabicDigits(d.hundreds*100)}</b></div>
+    <div class="q">القيمة المنزلية للألوف: <b>${arabicDigits(d.thousands*1000)}</b></div>`;
+}
+const Q_COUNT = 10; let questions = [], idx = 0, score = 0;
+function restartQuiz(){ questions = buildQuiz(Q_COUNT); idx = 0; score = 0;
+  document.getElementById('total').textContent = Q_COUNT;
+  document.getElementById('score').textContent = 0;
+  document.getElementById('bar').style.width = '0%';
+  document.getElementById('certBtn').disabled = true; renderQ();}
+function buildQuiz(n){ const arr=[]; for(let i=0;i<n;i++){ const t=['exp-from-num','num-from-exp','place','nearest'][Math.floor(Math.random()*4)]; arr.push(makeQ(t)); } return arr;}
+function rnd(a,b){return Math.floor(Math.random()*(b-a+1))+a}
+function makeQ(type){
+  const num = rnd(1000,9999);
+  const d = {o:num%10,t:Math.floor(num/10)%10,h:Math.floor(num/100)%10,th:Math.floor(num/1000)%10};
+  const expanded = [d.th*1000,d.h*100,d.t*10,d.o].filter(x=>x!==0);
+  if(type==='exp-from-num'){ const correct = expanded.join(' + ');
+    const opts = new Set([correct]);
+    while(opts.size<4){ const v = expanded.map(x=> x===0?0 : (Math.random()<.5?x+rnd(-200,200):x)).filter(x=>x>0).join(' + '); if(v) opts.add(v);}
+    return {q:`اختر الصيغة التحليلية الصحيحة للعدد <b>${arabicDigits(num)}</b>`, options:[...opts].sort(()=>Math.random()-.5), a:correct};}
+  if(type==='num-from-exp'){ const ex = expanded.join(' + '), correct = String(num);
+    const opts = new Set([correct]); while(opts.size<4){ const n2=rnd(1000,9999); if(n2!==num) opts.add(String(n2));}
+    const optsA = [...opts].sort(()=>Math.random()-.5).map(arabicDigits);
+    return {q:`أيُّ عددٍ يساوي: <b>${arabicDigits(ex)}</b>?`, options:optsA, a:arabicDigits(correct)};}
+  if(type==='place'){ const placeIdx=['o','t','h','th'][rnd(0,3)];
+    const names={o:'الآحاد',t:'العشرات',h:'المئات',th:'الألوف'}; const values={o:d.o,t:d.t*10,h:d.h*100,th:d.th*1000}; const correct=values[placeIdx];
+    const opts = new Set([correct]); while(opts.size<4){ const delta=[1,10,100,1000][rnd(0,3)]*rnd(1,9); const cand=Math.abs(correct+(Math.random()<.5?-delta:delta)); opts.add(cand);}
+    const optA=[...opts].sort(()=>Math.random()-.5).map(arabicDigits);
+    return {q:`ما <b>القيمة المنزلية</b> في منزلة <b>${names[placeIdx]}</b> للعدد <b>${arabicDigits(num)}</b>?`, options:optA, a:arabicDigits(correct)};}
+  if(type==='nearest'){ const target =[1000,2000,3000,4000,5000,6000,7000,8000,9000][rnd(0,8)];
+    const makeNear = off=> Math.max(1000, Math.min(9999, target + off));
+    const correct = makeNear(rnd(-49,49)), o2=makeNear(rnd(200,700))*1, o3=makeNear(rnd(800,1200))*1, o4=makeNear(rnd(500,900))*1;
+    const options=[correct,o2,o3,o4].sort(()=>Math.random()-.5).map(arabicDigits);
+    return {q:`أيُّ عددٍ <b>أقرب</b> إلى ${arabicDigits(target)}؟`, options, a:arabicDigits(correct)};}
+}
+function renderQ(){
+  const box = document.getElementById('quizBox');
+  if(idx>=questions.length){ const pct=Math.round((score/questions.length)*100);
+    document.getElementById('certBtn').disabled = pct<80;
+    box.innerHTML = `<div class="card center">
+      <h3>انتهى الاختبار ✅</h3>
+      <p>نتيجتك: <b>${arabicDigits(score)}</b> من <b>${arabicDigits(questions.length)}</b> — بنسبة <b>${arabicDigits(pct)}</b>٪.</p>
+      <p>${pct>=80? 'رائع! يمكنك فتح الشهادة الآن 🎓' : 'بحاجة لمحاولة أخرى للوصول إلى ٨٠٪.'}</p>
+    </div>`; if(pct>=80){ confettiBoom(); } return;}
+  const q=questions[idx];
+  document.getElementById('bar').style.width = ((idx)/questions.length*100)+'%';
+  const optsHtml=q.options.map(o=>`<label class="choice" onclick="pick(this, ${JSON.stringify(o)===JSON.stringify(q.a)})">${o}</label>`).join('');
+  box.innerHTML = `<div class="q">
+    <div style="font-weight:700;margin-bottom:8px">س${arabicDigits(idx+1)}) ${q.q}</div>${optsHtml}
+  </div>`;
+}
+function pick(el,isCorrect){ if(el.classList.contains('correct')||el.classList.contains('wrong')) return;
+  [...el.parentElement.querySelectorAll('.choice')].forEach(c=>c.style.pointerEvents='none');
+  if(isCorrect){ el.classList.add('correct'); score++; document.getElementById('score').textContent = score;} else { el.classList.add('wrong');}
+  idx++; setTimeout(()=>{renderQ();},700);
+}
+function openCert(){ show('certificate'); const pct=Math.round((score/questions.length)*100);
+  document.getElementById('finalPct').textContent = arabicDigits(pct);
+  document.getElementById('cPct').textContent = arabicDigits(pct);
+  document.getElementById('cDate').textContent = arabicDigits(new Date().toLocaleDateString('ar-EG')); renderCert();}
+function renderCert(){ const name=document.getElementById('studentName').value.trim()||'—'; document.getElementById('cName').textContent = name;}
+let confettiTimer=null; function confettiBoom(){
+  const c=document.getElementById('confetti'); const ctx=c.getContext('2d');
+  const W=c.width=window.innerWidth; const H=c.height=window.innerHeight;
+  const pieces=Array.from({length:120},()=>({x:Math.random()*W,y:-20-Math.random()*H,r:4+Math.random()*6,s:1+Math.random()*2}));
+  cancelAnimationFrame(confettiTimer); (function draw(){ ctx.clearRect(0,0,W,H);
+    for(const p of pieces){ ctx.fillStyle=['#8b5cf6','#06b6d4','#f59e0b','#10b981','#ef4444'][Math.floor(Math.random()*5)];
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill(); p.y+=p.s+Math.random()*2; p.x+=Math.sin(p.y/20);
+      if(p.y>H+10){p.y=-10; p.x=Math.random()*W} } confettiTimer=requestAnimationFrame(draw); setTimeout(()=>cancelAnimationFrame(confettiTimer),3200); })();}
+show('home');
+</script>
+</body>
+</html>
